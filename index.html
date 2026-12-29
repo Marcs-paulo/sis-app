@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="SIS"/><meta name="theme-color" content="#f0f2f0" media="(prefers-color-scheme: light)"/><meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)"/><meta name="color-scheme" content="light dark"/><link rel="apple-touch-icon" href="apple-touch-icon.png"/><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="favicon.png"/><title>SIS Irrigação</title><script>// Tela muito estreita (iPhone pequeno ou com zoom de tela): desenha como 360 e encolhe tudo por igual,
+    // letras inclusive, em vez de quebrar as linhas.
+    (function () {
+      var m = document.querySelector('meta[name=viewport]'), normal = m.content;
+      function ajustar() {
+        var lado = Math.min(screen.width, screen.height), emPe = matchMedia('(orientation: portrait)').matches;
+        var c = lado < 360 && emPe ? 'width=360, viewport-fit=cover, user-scalable=no' : normal;
+        if (m.content !== c) m.content = c;
+      }
+      ajustar();
+      addEventListener('orientationchange', function () { setTimeout(ajustar, 100); });
+    })();</script><style>html, body, #root { height: 100%; margin: 0; }
+    body { background: #f0f2f0; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+      @media (prefers-color-scheme: dark) { body { background: #0a0a0a; } }
+    #root { display: flex; flex-direction: column; }
+    /* imagem de carregamento enquanto o app baixa (o React troca pelo app) */
+    .abrindo { flex: 1; display: flex; align-items: center; justify-content: center; background: #f0f2f0; }
+    .abrindo div { position: relative; width: 220px; height: 220px; display: flex; align-items: center; justify-content: center; }
+    .abrindo i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #1f7a32; border-top-color: #3ddc6b; border-right-color: transparent; animation: girar 4s linear infinite; box-sizing: border-box; }
+    .abrindo img { width: 170px; height: 212px; object-fit: contain; }
+    @media (prefers-color-scheme: dark) { .abrindo { background: #0a0a0a; } }
+    @keyframes girar { to { transform: rotate(360deg); } }</style></head><body><div id="root"><div class="abrindo" role="progressbar" aria-label="Carregando"><div><i></i><picture><source srcset="carregando-escura.jpg" media="(prefers-color-scheme: dark)"/><img src="carregando-clara.png" alt=""/></picture></div></div></div><script defer="defer" src="app.1a0821ea.js"></script></body></html>
